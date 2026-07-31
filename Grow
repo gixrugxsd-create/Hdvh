@@ -1,0 +1,24 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Galaxy GUI",
+    LoadingTitle = "Loading...",
+    LoadingSubtitle = "by ChatGPT"
+})
+
+local Tab = Window:CreateTab("Main")
+
+local Toggle = Tab:CreateToggle({
+    Name = "Auto Spawn Galaxy Block",
+    CurrentValue = false,
+    Flag = "AutoGalaxy",
+    Callback = function(Value)
+        _G.AutoGalaxy = Value
+
+        while _G.AutoGalaxy do
+            local Event = game:GetService("ReplicatedStorage"):WaitForChild("SpawnGalaxyBlock")
+            Event:FireServer()
+            task.wait(0.5)
+        end
+    end,
+})
